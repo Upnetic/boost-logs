@@ -1,0 +1,13 @@
+node_modules/
+src/
+*.vsix
+.DS_Store
+.vscode-test/
+**/.eslintcache
+**/.git
+**/.gitignore
+**/.DS_Store
+**/thumbs.db
+out/
+tsconfig.json
+.eslintrc.json

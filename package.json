@@ -1,0 +1,149 @@
+{
+  "name": "enhanced-console-log",
+  "displayName": "Enhanced Console Log",
+  "description": "Advanced console logging for VS Code with workspace-wide management",
+  "version": "1.0.0",
+  "author": "Enhanced Console Log Contributors",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/enhanced-console-log"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Formatters",
+    "Other"
+  ],
+  "keywords": [
+    "console",
+    "log",
+    "debugging",
+    "javascript",
+    "typescript"
+  ],
+  "activationEvents": [
+    "onLanguage:javascript",
+    "onLanguage:typescript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescriptreact"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "enhanced-console-log.insertLog",
+        "title": "Insert Console Log"
+      },
+      {
+        "command": "enhanced-console-log.showLogs",
+        "title": "Show Console Logs in Workspace"
+      },
+      {
+        "command": "enhanced-console-log.deleteLogs",
+        "title": "Delete All Console Logs"
+      },
+      {
+        "command": "enhanced-console-log.deleteLogsInFile",
+        "title": "Delete All Console Logs in Current File"
+      },
+      {
+        "command": "enhanced-console-log.uncommentLogs",
+        "title": "Uncomment Console Logs"
+      },
+      {
+        "command": "enhanced-console-log.commentLogs",
+        "title": "Comment Console Logs"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "enhanced-console-log.insertLog",
+        "key": "ctrl+alt+l",
+        "mac": "cmd+alt+l",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "enhanced-console-log.showLogs",
+        "key": "ctrl+alt+k",
+        "mac": "cmd+alt+k"
+      },
+      {
+        "command": "enhanced-console-log.deleteLogsInFile",
+        "key": "alt+shift+d",
+        "mac": "alt+shift+d",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "enhanced-console-log.commentLogs",
+        "key": "alt+shift+c",
+        "mac": "alt+shift+c",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "enhanced-console-log.uncommentLogs",
+        "key": "alt+shift+u",
+        "mac": "alt+shift+u",
+        "when": "editorTextFocus"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "enhanced-console-log.insertLog",
+          "group": "1_modification",
+          "when": "editorLangId =~ /^(javascript|typescript|javascriptreact|typescriptreact)$/"
+        },
+        {
+          "command": "enhanced-console-log.deleteLogsInFile",
+          "group": "1_modification",
+          "when": "editorLangId =~ /^(javascript|typescript|javascriptreact|typescriptreact)$/"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "enhanced-console-log-explorer",
+          "title": "Console Logs",
+          "icon": "media/console-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "enhanced-console-log-explorer": [
+        {
+          "id": "enhancedConsoleLogView",
+          "name": "Console Logs",
+          "when": "workspace"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/glob": "^8.1.0",
+    "@types/mocha": "^10.0.1",
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.80.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "@vscode/test-electron": "^2.3.0",
+    "eslint": "^8.40.0",
+    "glob": "^10.2.0",
+    "mocha": "^10.2.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "@babel/parser": "^7.22.0",
+    "@babel/traverse": "^7.22.0",
+    "@babel/types": "^7.22.0"
+  }
+}
